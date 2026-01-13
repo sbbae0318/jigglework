@@ -1,0 +1,9 @@
+[project]
+name = "jigglework"
+version = "0.1.0"
+description = "Prevents auto-sleep during work hours with micro mouse movements"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyautogui>=0.9.54",
+]
