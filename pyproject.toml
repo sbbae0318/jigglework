@@ -6,4 +6,5 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pyautogui>=0.9.54",
+    "pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'",
 ]

@@ -1,5 +1,7 @@
 import pyautogui
 import time
+import sys
+import ctypes
 from datetime import datetime
 
 
@@ -28,15 +30,30 @@ def is_work_hours():
     return in_morning or in_afternoon
 
 
+def is_screen_locked():
+    """Check if the screen is locked (Windows only)"""
+    if sys.platform == 'win32':
+        try:
+            user32 = ctypes.windll.User32
+            # GetForegroundWindow returning 0 usually indicates a locked state or no active window
+            return user32.GetForegroundWindow() == 0
+        except Exception:
+            return False
+    return False
+
+
 def should_jiggle():
     """Check if mouse should jiggle now"""
-    return is_workday() and is_work_hours()
+    return is_workday() and is_work_hours() and not is_screen_locked()
 
 
 def jiggle_mouse():
-    """Make a micro mouse movement to prevent sleep"""
+    """Make a micro mouse movement and key press to prevent sleep"""
     # Move by 1 pixel
     pyautogui.moveRel(1, 0, duration=0.1)
+
+    # Press Scroll Lock
+    pyautogui.press('scrolllock')
 
     # Move back to original position
     time.sleep(0.1)
